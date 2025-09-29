@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="style.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+
+    <title>Речко</title>
+</head>
+<body style="background-color: lightgray;">
+
+  <nav class="navbar my-2">
+    <div class="container">
+      <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#helpModal">
+        <i class="bi bi-question-circle"></i>
+      </button>
+      <span class="mx-auto fw-bold fs-3 text-secondary">РЕЧКО</span>
+      <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#statsModal">
+        <i class="bi bi-bar-chart"></i>
+      </button>
+    </div>
+  </nav>
+  <hr>
+
+  <div class="container my-4">
+    <div id="board" class="d-flex flex-column align-items-center gap-2">
+      <div class="d-flex gap-2">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+      </div>
+      <div class="d-flex gap-2">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+      </div>
+      <div class="d-flex gap-2">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+      </div>
+      <div class="d-flex gap-2">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+      </div>
+      <div class="d-flex gap-2">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+      </div>
+      <div class="d-flex gap-2">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-5">
+    <div id="keyboard" class="d-flex flex-column align-items-center gap-2">
+      <div class="d-flex gap-1">
+        <button class="key btn btn-outline-secondary">Љ</button>
+        <button class="key btn btn-outline-secondary">Њ</button>
+        <button class="key btn btn-outline-secondary">Е</button>
+        <button class="key btn btn-outline-secondary">Р</button>
+        <button class="key btn btn-outline-secondary">Т</button>
+        <button class="key btn btn-outline-secondary">З</button>
+        <button class="key btn btn-outline-secondary">У</button>
+        <button class="key btn btn-outline-secondary">И</button>
+        <button class="key btn btn-outline-secondary">О</button>
+        <button class="key btn btn-outline-secondary">П</button>
+        <button class="key btn btn-outline-secondary">Ш</button>
+        <button class="key btn btn-outline-secondary">Ђ</button>
+        <button class="key btn btn-outline-secondary">Ж</button>
+      </div>
+      <div class="d-flex gap-1">
+        <button class="key btn btn-outline-secondary">А</button>
+        <button class="key btn btn-outline-secondary">С</button>
+        <button class="key btn btn-outline-secondary">Д</button>
+        <button class="key btn btn-outline-secondary">Ф</button>
+        <button class="key btn btn-outline-secondary">Г</button>
+        <button class="key btn btn-outline-secondary">Х</button>
+        <button class="key btn btn-outline-secondary">Ј</button>
+        <button class="key btn btn-outline-secondary">К</button>
+        <button class="key btn btn-outline-secondary">Л</button>
+        <button class="key btn btn-outline-secondary">Ч</button>
+        <button class="key btn btn-outline-secondary">Ћ</button>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="key btn btn-outline-secondary">Enter</button>
+        <button class="key btn btn-outline-secondary">Џ</button>
+        <button class="key btn btn-outline-secondary">Ц</button>
+        <button class="key btn btn-outline-secondary">В</button>
+        <button class="key btn btn-outline-secondary">Б</button>
+        <button class="key btn btn-outline-secondary">Н</button>
+        <button class="key btn btn-outline-secondary">М</button>
+        <button class="key btn btn-outline-secondary">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-3 text-center">
+    <button id="newGameBtn" class="btn btn-dark" type="button">
+      Нова игра
+    </button>
+  </div>
+
+  <div class="modal fade" id="helpModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="helpModalLabel">Како играти игру</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Погоди Речка у 6 покушаја.</p>
+          <p>Сваки покушај мора бити валидна реч од 5 слова.</p>
+          <p>Боје квадратића показују колико си близу тачној речи.</p>
+          <ul>
+            <li><span class="badge text-bg-success">Зелено</span> – слово постоји и налази се на правом месту.</li>
+            <li><span class="badge" style="background-color: rgb(184, 184, 57);">Жуто</span> – слово постоји, али не налази се на правом месту.</li>
+            <li><span class="badge text-bg-secondary">Сиво</span> – слово не постоји.</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Разумем.</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="statsModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="statsModalLabel"></h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+        </div>
+        <div class="modal-body">
+          <p>Дистрибуција података</p>
+          <div class="stat-row">
+            <div class="stat-label">1</div>
+            <div class="stat-bar"><div class="bar-fill" id="bar1"><span class="bar-count" id="try1">0</span></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">2</div>
+            <div class="stat-bar"><div class="bar-fill" id="bar2"><span class="bar-count" id="try2">0</span></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">3</div>
+            <div class="stat-bar"><div class="bar-fill" id="bar3"><span class="bar-count" id="try3">0</span></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">4</div>
+            <div class="stat-bar"><div class="bar-fill" id="bar4"><span class="bar-count" id="try4">0</span></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">5</div>
+            <div class="stat-bar"><div class="bar-fill" id="bar5"><span class="bar-count" id="try5">0</span></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">6</div>
+            <div class="stat-bar"><div class="bar-fill" id="bar6"><span class="bar-count" id="try6">0</span></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">X</div>
+            <div class="stat-bar"><div class="bar-fill-fail" id="bar7"><span class="bar-count" id="try7">0</span></div></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Затвори.</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
